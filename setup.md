@@ -1,0 +1,209 @@
+```markdown
+# CHEQ Proof of Value — Setup & Overview
+
+This project demonstrates an **end-to-end bot mitigation system** with a strong focus on **business proof of value**.
+
+It simulates how a real customer security platform:
+
+- ingests traffic
+- detects malicious behavior
+- remediates confirmed threats automatically
+- visualizes value for Customer Success and Sales Engineering
+
+---
+
+## What This Project Demonstrates
+
+- Automated bot detection using behavioral signals
+- Risk scoring and verdicts (Valid / Suspicious / Bot)
+- Unattended remediation automation
+- Cost savings estimation (CPC-based)
+- Proof-of-Value dashboard for non-technical stakeholders
+- Clean separation between backend enforcement and frontend visibility
+
+---
+
+## Repository Structure
+```
+
+CHEQProject/
+│
+├── backend/
+│ ├── fetch_csv.py
+│ ├── detect_bots.py
+│ ├── remediate_bots.py
+│ ├── config.py
+│ ├── requirements.txt
+│ ├── sample-traffic-data.csv
+│ ├── processed_sessions.json
+│ └── blocked_ips.json
+│
+├── frontend/
+│ ├── public/
+│ │ ├── processed_sessions.json
+│ │ └── blocked_ips.json
+│ ├── src/
+│ │ ├── App.jsx
+│ │ └── ProofOfValueDashboard.jsx
+│ ├── index.html
+│ └── package.json
+│
+├── venv/
+└── setup.md
+
+````
+
+---
+
+## Quick Start
+
+Python requirement: **Python 3.11**
+
+```bash
+# Backend
+python -m backend.fetch_csv
+python -m backend.detect_bots
+python -m backend.remediate_bots
+
+# Frontend
+cd frontend
+cp ../backend/processed_sessions.json public/
+cp ../backend/blocked_ips.json public/
+npm run dev
+````
+
+Open the URL shown in the terminal (usually `http://localhost:5173`).
+
+---
+
+## Backend Setup
+
+### Create and activate a virtual environment
+
+```bash
+python3.11 -m venv venv
+source venv/bin/activate
+```
+
+Verify:
+
+```bash
+python --version
+```
+
+Expected:
+
+```
+Python 3.11.x
+```
+
+---
+
+### Install backend dependencies
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+---
+
+### Run the backend pipeline
+
+```bash
+python -m backend.fetch_csv
+python -m backend.detect_bots
+python -m backend.remediate_bots
+```
+
+---
+
+## Frontend Setup
+
+### Install frontend dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+---
+
+### Copy backend outputs to the frontend
+
+```bash
+cp ../backend/processed_sessions.json public/
+cp ../backend/blocked_ips.json public/
+```
+
+---
+
+### Start the frontend dev server
+
+```bash
+npm run dev
+```
+
+---
+
+## Dashboard Overview
+
+The Proof of Value dashboard displays:
+
+- Total Traffic Analyzed
+- Estimated Money Saved (based on $5 CPC)
+- Total Blocked IPs
+- Fake Form Fills Blocked
+- Valid vs Malicious Traffic visualization
+- Recent Mitigated Threats
+
+---
+
+## Data Flow
+
+```
+Traffic CSV
+   ↓
+fetch_csv.py
+   ↓
+detect_bots.py
+   ↓
+processed_sessions.json
+   ↓
+remediate_bots.py
+   ↓
+blocked_ips.json
+   ↓
+Frontend Dashboard
+```
+
+---
+
+## Design Notes
+
+- Backend and frontend are intentionally separated
+- JSON files act as a contract between systems
+- In production, these would be replaced with APIs
+- Automation is designed to run unattended
+
+---
+
+## Troubleshooting
+
+### Blank dashboard
+
+- Ensure JSON files exist in `frontend/public/`
+- Hard refresh the browser
+
+### NumPy / pandas import errors
+
+- Ensure the virtual environment is activated
+- Ensure Python 3.11 is being used
+
+### npm permission errors
+
+- Avoid running `npm` with `sudo`
+- Ensure `~/.npm` is owned by your user
+
+```
+
+```

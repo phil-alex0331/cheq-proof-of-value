@@ -1,0 +1,8 @@
+# Core data stack (pinned for stability)
+numpy==1.26.4
+pandas==2.1.4
+
+# HTTP + scraping
+requests==2.31.0
+selenium==4.17.2
+webdriver-manager==4.0.1

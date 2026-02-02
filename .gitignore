@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Backend generated data
+backend/*.csv
+backend/*.json
+
+# OS
+.DS_Store
+ls -a
