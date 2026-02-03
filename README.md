@@ -32,6 +32,7 @@ CHEQProject/
 │ ├── fetch_csv.py
 │ ├── detect_bots.py
 │ ├── remediate_bots.py
+│ ├── run_pipeline.py
 │ ├── config.py
 │ ├── requirements.txt
 │ ├── sample-traffic-data.csv
@@ -49,28 +50,79 @@ CHEQProject/
 │ └── package.json
 │
 ├── venv/
-└── setup.md
+└── README.md
 
 ````
 
 ---
 
+## Detection Logic (Summary)
+
+Traffic is analyzed at the **session level** using rule-based heuristics:
+
+- High request velocity from the same IP within a short time window
+- Impossible behavior patterns (e.g., form submission with zero time on page)
+- Known bot or scraper user-agent signatures
+- Requests originating from blocklisted geographies
+
+Each signal contributes to a **weighted risk score (0–100)**, which determines the final verdict:
+
+- **Valid**
+- **Suspicious**
+- **Bot**
+
+This approach prioritizes **explainability and fast iteration**, which are critical for Proof-of-Value engagements.
+
+---
+
 ## Quick Start
 
-Python requirement: **Python 3.11**
+> Note: The backend pipeline must be executed before starting the frontend.
+
+### Python requirement
+
+**Python 3.11**
+
+---
+
+### Backend — Run Full Pipeline (Recommended)
+
+The entire backend flow can be executed with a single command:
 
 ```bash
-# Backend
+python -m backend.run_pipeline
+````
+
+This performs:
+
+1. Traffic ingestion
+2. Bot detection and scoring
+3. Remediation of confirmed threats
+
+and produces:
+
+- `processed_sessions.json`
+- `blocked_ips.json`
+
+---
+
+### Backend — Manual Execution (Optional)
+
+```bash
 python -m backend.fetch_csv
 python -m backend.detect_bots
 python -m backend.remediate_bots
+```
 
-# Frontend
+---
+
+### Frontend
+
+```bash
 cd frontend
-cp ../backend/processed_sessions.json public/
-cp ../backend/blocked_ips.json public/
+npm install
 npm run dev
-````
+```
 
 Open the URL shown in the terminal (usually `http://localhost:5173`).
 
@@ -107,40 +159,13 @@ pip install -r backend/requirements.txt
 
 ---
 
-### Run the backend pipeline
-
-```bash
-python -m backend.fetch_csv
-python -m backend.detect_bots
-python -m backend.remediate_bots
-```
-
----
-
 ## Frontend Setup
-
-### Install frontend dependencies
-
-```bash
-cd frontend
-npm install
-```
-
----
 
 ### Copy backend outputs to the frontend
 
 ```bash
 cp ../backend/processed_sessions.json public/
 cp ../backend/blocked_ips.json public/
-```
-
----
-
-### Start the frontend dev server
-
-```bash
-npm run dev
 ```
 
 ---
